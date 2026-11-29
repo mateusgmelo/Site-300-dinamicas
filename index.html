@@ -43,9 +43,26 @@ details summary::-webkit-details-marker{display:none}
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #22263A; background: #FDFCF7; font-size: 16px; line-height: 1.6; overflow: hidden">
 
 <!-- Barra de oferta -->
-<div style="background: #D7262D; color: #FFFFFF; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; font-family: Nunito, sans-serif; font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em">
-<span>Acesso imediato · Pagamento único · Garantia de 7 dias</span>
+<div style="background: #D7262D; color: #FFFFFF; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; font-family: Nunito, sans-serif; font-weight: 900; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em">
+<span>Oferta por tempo limitado:</span>
+<span id="offer-countdown" style="background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 12px; font-variant-numeric: tabular-nums">10:00</span>
 </div>
+<script>(function(){
+var KEY='offerCountdownDeadline';
+var DURATION=10*60*1000;
+var deadline=Number(sessionStorage.getItem(KEY));
+if(!deadline||deadline<Date.now()){deadline=Date.now()+DURATION;sessionStorage.setItem(KEY,String(deadline));}
+var el=document.getElementById('offer-countdown');
+function tick(){
+var remaining=Math.max(0,deadline-Date.now());
+var m=Math.floor(remaining/60000);
+var s=Math.floor((remaining%60000)/1000);
+el.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+if(remaining<=0){deadline=Date.now()+DURATION;sessionStorage.setItem(KEY,String(deadline));}
+}
+tick();
+setInterval(tick,1000);
+})();</script>
 
 <!-- Hero -->
 <section style="position: relative; max-width: 780px; margin: 0 auto; padding: 48px 16px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
